@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un film</title>
+</head>
+<body>
+    <h1>Ajouter un film</h1>
+    {% if message %}<p>{{ message }}</p>{% endif %}
+    <form action="{{ url_for('add_film') }}" method="post">
+        <p><label for="titre">Titre</label><br>
+        <input id="titre" name="titre" required></p>
+
+        <p><label for="duree">Durée en minutes</label><br>
+        <input id="duree" name="duree" required></p>
+
+        <p><label for="langue">Langue</label><br>
+        <select id="langue" name="langue" required>
+            <option value="">Choisir</option>
+            <option value="français">français</option>
+            <option value="anglais">anglais</option>
+        </select></p>
+
+        <p><label for="resume">Résumé</label><br>
+        <textarea id="resume" name="resume" required></textarea></p>
+
+        <p><label for="affiche">Nom du fichier de l'affiche</label><br>
+        <input id="affiche" name="affiche" required></p>
+
+        <p><label><input name="interdit_16" type="checkbox"> Interdit aux moins de 16 ans</label></p>
+        <button type="submit">Ajouter</button>
+    </form>
+</body>
+</html>
