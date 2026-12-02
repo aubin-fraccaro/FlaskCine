@@ -1,0 +1,4 @@
+FlaskCine/.venv
+FlaskCine/.idea
+FlaskCine/config.env
+FlaskCine/__pycache__/
