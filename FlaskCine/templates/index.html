@@ -40,17 +40,24 @@
   <div id="main" class="container my-4">
     <h2>Cinéma multiplexe du Castor</h2>
     <h3>Prochaine séance</h3>
+    {% if seances %}
     <div class="row mb-4">
       <div class="col-sm-3 mb-3 mb-sm-0">
-        <img src="{{ url_for('static', filename='images/affiche-leemiller.png') }}" class="img-fluid" alt="Affiche du film Lee Miller">
+        <img src="{{ url_for('static', filename='images/' ~ seances[0].affiche) }}" class="img-fluid" alt="Affiche {{ seances[0].titre }}">
+        {% if seances[0].interdit_16 == 1 %}
+        <img src="{{ url_for('static', filename='images/interdiction-moins-de-16-ans.png') }}" class="interdiction" alt="Interdit aux moins de 16 ans">
+        {% endif %}
       </div>
       <div class="col-sm-9">
-        <h3 class="film">Lee Miller</h3>
-        <p>Séance à <strong>14h30</strong> / <strong>Salle 1</strong></p>
+        <h3 class="film">{{ seances[0].titre }}</h3>
+        <p>Séance : <strong>{{ seances[0].date_formatee }}</strong> / <strong>Salle {{ seances[0].numero }}</strong></p>
         <h4>Résumé du film</h4>
-        <p>Lee Miller est un film britannique réalisé par Ellen Kuras et sorti en 2023. Il s'agit d'un film biographique sur la photographe Elizabeth « Lee » Miller.</p>
+        <p>{{ seances[0].resume }}</p>
       </div>
     </div>
+    {% else %}
+    <p>Pas de séances programmées</p>
+    {% endif %}
 
     <h3>Dans les autres salles</h3>
     <div class="row mb-3">

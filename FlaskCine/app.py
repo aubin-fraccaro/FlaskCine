@@ -20,7 +20,20 @@ def get_db_connection():
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    connection = get_db_connection()
+    with connection.cursor() as cursor:
+        sql = ("SELECT DATE_FORMAT(horaire, '%d/%m/%Y à %Hh%i') AS date_formatee, "
+               "titre, nom, numero, affiche, resume, interdit_16 FROM `seance` "
+               "JOIN film ON film.id_film= seance.film_id "
+               "JOIN salle ON salle.id_salle = seance.salle_id "
+               "WHERE horaire > now() order by horaire ASC "
+               "LIMIT 0,1;")
+        print(sql)
+        cursor.execute(sql)
+        seances = cursor.fetchall()
+        print(seances)
+    connection.close()
+    return render_template('index.html', seances=seances)
 
 
 @app.route('/admin')
