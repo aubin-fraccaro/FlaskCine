@@ -43,7 +43,7 @@ def seances():
         # format français pour obtenir les noms des jours en français
         cursor.execute("SET lc_time_names = 'fr_FR'")
 
-        sql_s1 = ("SELECT DATE_FORMAT(horaire, '%W %e %M') AS date_formatee, "
+        sql_s1 = ("SELECT DATE_FORMAT(horaire, '%W %e %M à %Hh%i') AS date_formatee, "
                   "titre, nom, numero, affiche, resume, version  FROM `seance` "
                   "JOIN film ON film.id_film= seance.film_id "
                   "JOIN salle ON salle.id_salle = seance.salle_id "
@@ -52,7 +52,7 @@ def seances():
         cursor.execute(sql_s1)
         seances_s1 = cursor.fetchall()
 
-        sql_s2 = ("SELECT DATE_FORMAT(horaire, '%d/%m/%Y à %Hh%i') AS date_formatee, "
+        sql_s2 = ("SELECT DATE_FORMAT(horaire, '%W %e %M à %Hh%i') AS date_formatee, "
                   "titre, nom, numero, affiche, resume, version  FROM `seance` "
                   "JOIN film ON film.id_film= seance.film_id "
                   "JOIN salle ON salle.id_salle = seance.salle_id "
@@ -61,7 +61,7 @@ def seances():
         cursor.execute(sql_s2)
         seances_s2 = cursor.fetchall()
 
-        sql_s3 = ("SELECT DATE_FORMAT(horaire, '%d/%m/%Y à %Hh%i') AS date_formatee, "
+        sql_s3 = ("SELECT DATE_FORMAT(horaire, '%W %e %M à %Hh%i') AS date_formatee, "
                   "titre, nom, numero, affiche, resume, version  FROM `seance` "
                   "JOIN film ON film.id_film= seance.film_id "
                   "JOIN salle ON salle.id_salle = seance.salle_id "
