@@ -1,87 +1,47 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accueil - Cinéma multiplexe du Castor</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
-</head>
-<body class="d-flex flex-column min-vh-100">
-  <header>
-    <img src="{{ url_for('static', filename='images/banner.png') }}" class="img-fluid" alt="Cinéma multiplexe du Castor">
-  </header>
+    {% extends 'base.html' %}
 
-  <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
-    <div class="container-fluid">
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="films.html" role="button" data-bs-toggle="dropdown">Films</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="films.html">Tous les films</a></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="film-leemiller.html">Lee Miller</a></li>
-              <li><a class="dropdown-item" href="film-croquette.html">Croquette</a></li>
-              <li><a class="dropdown-item" href="film-smile.html">Smile</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a class="nav-link" href="seances.html">Séances</a></li>
-          <li class="nav-item"><a class="nav-link" href="cinemas.html">Cinémas</a></li>
-        </ul>
-      </div>
+{% block titre %}Accueil - Cinéma multiplexe du Castor{% endblock %}
+
+{% block contenu %}
+  <h2>Cinéma multiplexe du Castor</h2>
+  <h3>Prochaine séance</h3>
+  {% if seances %}
+  <div class="row mb-4">
+    <div class="col-sm-3 mb-3 mb-sm-0">
+      <img src="{{ url_for('static', filename='images/' ~ seances[0].affiche) }}" class="img-fluid" alt="Affiche {{ seances[0].titre }}">
+      {% if seances[0].interdit_16 == 1 %}
+      <img src="{{ url_for('static', filename='images/interdiction-moins-de-16-ans.png') }}" class="interdiction" alt="Interdit aux moins de 16 ans">
+      {% endif %}
     </div>
-  </nav>
-
-  <div id="main" class="container my-4">
-    <h2>Cinéma multiplexe du Castor</h2>
-    <h3>Prochaine séance</h3>
-    {% if seances %}
-    <div class="row mb-4">
-      <div class="col-sm-3 mb-3 mb-sm-0">
-        <img src="{{ url_for('static', filename='images/' ~ seances[0].affiche) }}" class="img-fluid" alt="Affiche {{ seances[0].titre }}">
-        {% if seances[0].interdit_16 == 1 %}
-        <img src="{{ url_for('static', filename='images/interdiction-moins-de-16-ans.png') }}" class="interdiction" alt="Interdit aux moins de 16 ans">
-        {% endif %}
-      </div>
-      <div class="col-sm-9">
-        <h3 class="film">{{ seances[0].titre }}</h3>
-        <p>Séance : <strong>{{ seances[0].date_formatee }}</strong> / <strong>Salle {{ seances[0].numero }}</strong></p>
-        <h4>Résumé du film</h4>
-        <p>{{ seances[0].resume }}</p>
-      </div>
+    <div class="col-sm-9">
+      <h3 class="film">{{ seances[0].titre }}</h3>
+      <p>Séance : <strong>{{ seances[0].date_formatee }}</strong> / <strong>Salle {{ seances[0].numero }}</strong></p>
+      <h4>Résumé du film</h4>
+      <p>{{ seances[0].resume }}</p>
     </div>
-    {% else %}
-    <p>Pas de séances programmées</p>
-    {% endif %}
+  </div>
+  {% else %}
+  <p>Pas de séances programmées</p>
+  {% endif %}
 
-    <h3>Dans les autres salles</h3>
-    <div class="row mb-3">
-      {% for s in seances[1:] %}
-      <div class="col-md-6 mb-3 mb-md-0">
-        <div class="row">
-          <div class="col-4 col-sm-3">
-            <img src="{{ url_for('static', filename='images/' ~ s.affiche) }}" class="img-fluid" alt="Affiche {{ s.titre }}">
-          </div>
-          <div class="col-8 col-sm-9">
-            <h3 class="film">{{ s.titre }}</h3>
-            <p>Séance : <strong>{{ s.date_formatee }}</strong> / <strong>Salle {{ s.numero }}</strong></p>
-            {% if s.interdit_16 == 1 %}
-            <img src="{{ url_for('static', filename='images/interdiction-moins-de-16-ans.png') }}" class="interdiction" alt="Interdit aux moins de 16 ans">
-            {% endif %}
-          </div>
+  <h3>Dans les autres salles</h3>
+  <div class="row mb-3">
+    {% for s in seances[1:] %}
+    <div class="col-md-6 mb-3 mb-md-0">
+      <div class="row">
+        <div class="col-4 col-sm-3">
+          <img src="{{ url_for('static', filename='images/' ~ s.affiche) }}" class="img-fluid" alt="Affiche {{ s.titre }}">
+        </div>
+        <div class="col-8 col-sm-9">
+          <h3 class="film">{{ s.titre }}</h3>
+          <p>Séance : <strong>{{ s.date_formatee }}</strong> / <strong>Salle {{ s.numero }}</strong></p>
+          {% if s.interdit_16 == 1 %}
+          <img src="{{ url_for('static', filename='images/interdiction-moins-de-16-ans.png') }}" class="interdiction" alt="Interdit aux moins de 16 ans">
+          {% endif %}
         </div>
       </div>
-      {% endfor %}
     </div>
-    <p><a href="seances.html">Voir toutes les séances</a></p>
+    {% endfor %}
   </div>
-
-  <footer class="pied mt-auto">BTS CIEL de Simone de Beauvoir</footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+  <p><a href="{{ url_for('seances') }}">Voir toutes les séances</a></p>
+{% endblock %}
