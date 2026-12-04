@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ film.titre }} - Cinéma multiplexe du Castor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header>
+    <img src="{{ url_for('static', filename='images/banner.png') }}" class="img-fluid" alt="Cinéma multiplexe du Castor">
+  </header>
+
+  <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+    <div class="container-fluid">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="films.html" role="button" data-bs-toggle="dropdown">Films</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="films.html">Tous les films</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="film-leemiller.html">Lee Miller</a></li>
+              <li><a class="dropdown-item" href="film-croquette.html">Croquette</a></li>
+              <li><a class="dropdown-item" href="film-smile.html">Smile</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="seances.html">Séances</a></li>
+          <li class="nav-item"><a class="nav-link" href="cinemas.html">Cinémas</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div id="main" class="container my-4">
+    <h1>{{ film.titre }}</h1>
+    <div class="row">
+      <div class="col-md-5">
+        <img src="{{ url_for('static', filename='images/' ~ film.affiche) }}" class="img-fluid" alt="Affiche du film {{ film.titre }}">
+      </div>
+      <div class="col-md-7">
+        <h2>Informations</h2>
+        <p>Durée : {{ film.duree }}min /
+          {% if film.interdit_16 == 1 %}
+          <img src="{{ url_for('static', filename='images/interdiction-moins-de-16-ans.png') }}" class="interdiction" alt="Interdit aux moins de 16 ans">
+          {% endif %}
+        </p>
+        <h2>Résumé</h2>
+        <p>{{ film.resume }}</p>
+      </div>
+    </div>
+    <p><a href="{{ url_for('index') }}">Revenir à l'accueil</a></p>
+  </div>
+
+  <footer class="pied mt-auto">BTS CIEL de Simone de Beauvoir</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

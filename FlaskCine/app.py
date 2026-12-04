@@ -73,6 +73,16 @@ def seances():
     return render_template('seances.html', s1=seances_s1, s2=seances_s2, s3=seances_s3)
 
 
+@app.route('/film/<int:id_film>')
+def film(id_film):
+    connection = get_db_connection()
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT titre, duree, interdit_16, affiche, resume FROM film WHERE id_film = %s", (id_film,))
+        film = cursor.fetchone()
+    connection.close()
+    return render_template('film.html', film=film)
+
+
 @app.route('/admin')
 def admin():
     return render_template('admin/index.html')
