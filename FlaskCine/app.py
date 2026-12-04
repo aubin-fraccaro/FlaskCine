@@ -27,7 +27,7 @@ def index():
                "JOIN film ON film.id_film= seance.film_id "
                "JOIN salle ON salle.id_salle = seance.salle_id "
                "WHERE horaire > now() order by horaire ASC "
-               "LIMIT 0,1;")
+               "LIMIT 0,3;")
         print(sql)
         cursor.execute(sql)
         seances = cursor.fetchall()

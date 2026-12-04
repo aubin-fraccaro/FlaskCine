@@ -61,29 +61,22 @@
 
     <h3>Dans les autres salles</h3>
     <div class="row mb-3">
+      {% for s in seances[1:] %}
       <div class="col-md-6 mb-3 mb-md-0">
         <div class="row">
           <div class="col-4 col-sm-3">
-            <img src="{{ url_for('static', filename='images/affiche-croquette.jpg') }}" class="img-fluid" alt="Affiche du film Croquette">
+            <img src="{{ url_for('static', filename='images/' ~ s.affiche) }}" class="img-fluid" alt="Affiche {{ s.titre }}">
           </div>
           <div class="col-8 col-sm-9">
-            <h3 class="film">Croquette</h3>
-            <p>Séance à <strong>16h00</strong> / <strong>Salle 2</strong></p>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6">
-        <div class="row">
-          <div class="col-4 col-sm-3">
-            <img src="{{ url_for('static', filename='images/affiche-smile.jpg') }}" class="img-fluid" alt="Affiche du film Smile">
-          </div>
-          <div class="col-8 col-sm-9">
-            <h3 class="film">Smile</h3>
-            <p>Séance à <strong>21h00</strong> / <strong>Salle 3</strong></p>
+            <h3 class="film">{{ s.titre }}</h3>
+            <p>Séance : <strong>{{ s.date_formatee }}</strong> / <strong>Salle {{ s.numero }}</strong></p>
+            {% if s.interdit_16 == 1 %}
             <img src="{{ url_for('static', filename='images/interdiction-moins-de-16-ans.png') }}" class="interdiction" alt="Interdit aux moins de 16 ans">
+            {% endif %}
           </div>
         </div>
       </div>
+      {% endfor %}
     </div>
     <p><a href="seances.html">Voir toutes les séances</a></p>
   </div>
