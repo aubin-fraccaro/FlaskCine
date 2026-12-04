@@ -36,6 +36,43 @@ def index():
     return render_template('index.html', seances=seances)
 
 
+@app.route('/seances')
+def seances():
+    connection = get_db_connection()
+    with connection.cursor() as cursor:
+        # format français pour obtenir les noms des jours en français
+        cursor.execute("SET lc_time_names = 'fr_FR'")
+
+        sql_s1 = ("SELECT DATE_FORMAT(horaire, '%W %e %M') AS date_formatee, "
+                  "titre, nom, numero, affiche, resume, version  FROM `seance` "
+                  "JOIN film ON film.id_film= seance.film_id "
+                  "JOIN salle ON salle.id_salle = seance.salle_id "
+                  "WHERE numero = 1 AND horaire > now() AND horaire < now() + INTERVAL 14 DAY "
+                  "ORDER BY horaire ASC; ")
+        cursor.execute(sql_s1)
+        seances_s1 = cursor.fetchall()
+
+        sql_s2 = ("SELECT DATE_FORMAT(horaire, '%d/%m/%Y à %Hh%i') AS date_formatee, "
+                  "titre, nom, numero, affiche, resume, version  FROM `seance` "
+                  "JOIN film ON film.id_film= seance.film_id "
+                  "JOIN salle ON salle.id_salle = seance.salle_id "
+                  "WHERE numero = 2 AND horaire > now() AND horaire < now() + INTERVAL 14 DAY "
+                  "ORDER BY horaire ASC; ")
+        cursor.execute(sql_s2)
+        seances_s2 = cursor.fetchall()
+
+        sql_s3 = ("SELECT DATE_FORMAT(horaire, '%d/%m/%Y à %Hh%i') AS date_formatee, "
+                  "titre, nom, numero, affiche, resume, version  FROM `seance` "
+                  "JOIN film ON film.id_film= seance.film_id "
+                  "JOIN salle ON salle.id_salle = seance.salle_id "
+                  "WHERE numero = 3 AND horaire > now() AND horaire < now() + INTERVAL 14 DAY "
+                  "ORDER BY horaire ASC; ")
+        cursor.execute(sql_s3)
+        seances_s3 = cursor.fetchall()
+    connection.close()
+    return render_template('seances.html', s1=seances_s1, s2=seances_s2, s3=seances_s3)
+
+
 @app.route('/admin')
 def admin():
     return render_template('admin/index.html')
