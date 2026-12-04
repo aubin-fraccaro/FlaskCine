@@ -1,0 +1,38 @@
+header {
+  background-color: #000;
+  text-align: center;
+}
+
+.film {
+  font-style: italic;
+}
+
+.affiche-liste {
+  max-height: 230px;
+}
+
+.interdiction {
+  width: 65px;
+  height: 65px;
+}
+
+.pied {
+  background-color: #212529;
+  color: #fff;
+  padding: 1rem;
+}
+
+.table-seances th,
+.table-seances td {
+  width: 33.33%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table-seances img {
+  max-height: 190px;
+}
+
+#carte {
+  height: 420px;
+}

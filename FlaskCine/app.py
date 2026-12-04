@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request
 import pymysql
 import pymysql.cursors
 
@@ -20,28 +20,7 @@ def get_db_connection():
 
 @app.route('/')
 def index():
-    connection = None
-    try:
-        connection = get_db_connection()
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT id_seance, horaire, film_id, salle_id, titre, numero, resume FROM seance "
-                           "JOIN film ON film.id_film = seance.film_id "
-                           "JOIN salle ON salle.id_salle = seance.salle_id "
-                           "WHERE horaire > now() ORDER BY horaire ASC LIMIT 1;")
-            resultat = cursor.fetchone()
-        return jsonify({
-            "statut": "succès",
-            "message": "Connexion BDD réussie !",
-            "donnees": resultat
-        }), 200
-    except pymysql.MySQLError as error:
-        return jsonify({
-            "statut": "erreur",
-            "message": f"Impossible de se connecter : {str(error)}"
-        }), 500
-    finally:
-        if connection and connection.open:
-            connection.close()
+    return render_template('index.html')
 
 
 @app.route('/admin')
