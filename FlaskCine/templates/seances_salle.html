@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block titre %}Salle {{ numSalle }} - Cinéma multiplexe du Castor{% endblock %}
+
+{% block contenu %}
+  <p>Vous avez choisi la salle numéro {{ numSalle }}</p>
+  <ul>
+    {% for s in seances %}
+    <li>Séance
+      <ul>
+        <li>Horaire : {{ s.horaire }}</li>
+        <li>Titre : {{ s.titre }}</li>
+        <li>Version : {{ s.version }}</li>
+        <li>Interdiction : {{ s.interdiction }}</li>
+      </ul>
+    </li>
+    {% else %}
+    <li>Pas de séances programmées</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

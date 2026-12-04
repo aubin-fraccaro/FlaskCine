@@ -73,6 +73,24 @@ def seances():
     return render_template('seances.html', s1=seances_s1, s2=seances_s2, s3=seances_s3)
 
 
+@app.route('/seances/<int:numSalle>')
+def seances_salle(numSalle):
+    connection = get_db_connection()
+    with connection.cursor() as cursor:
+        # séances du jour pour le numéro de salle (et pas l'id de la salle)
+        cursor.execute("SELECT DATE_FORMAT(horaire, '%%Hh%%i') AS horaire, titre, "
+                       "IF(version = 'VF', 'F', 'O') AS version, "
+                       "IF(interdit_16 = 1, '16', '') AS interdiction FROM seance "
+                       "JOIN film ON film.id_film = seance.film_id "
+                       "JOIN salle ON salle.id_salle = seance.salle_id "
+                       "WHERE numero = %s AND DATE(horaire) = CURRENT_DATE() "
+                       "ORDER BY seance.horaire ASC", (numSalle,))
+        seances = cursor.fetchall()
+        print(seances)
+    connection.close()
+    return render_template('seances_salle.html', numSalle=numSalle, seances=seances)
+
+
 @app.route('/film/')
 def film_sans_variable():
     return redirect(url_for('index'))
