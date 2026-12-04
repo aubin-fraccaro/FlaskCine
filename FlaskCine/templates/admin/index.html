@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Administration</title>
-</head>
-<body>
-    <h1>Administration</h1>
+{% extends 'base_admin.html' %}
+
+{% block titre %}Administration - Gestion du site{% endblock %}
+
+{% block contenu %}
+    <h2>Cinéma multiplexe du Castor</h2>
+    <h3>Administration du site</h3>
     {% if message %}<p>{{ message }}</p>{% endif %}
-    <p><a href="{{ url_for('add_film') }}">Ajouter un film</a></p>
-</body>
-</html>
+{% endblock %}
