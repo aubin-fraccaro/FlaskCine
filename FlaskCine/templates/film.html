@@ -17,6 +17,14 @@
       </p>
       <h2>Résumé</h2>
       <p>{{ film.resume }}</p>
+      <h2>Séances</h2>
+      <ul>
+        {% for s in seances %}
+        <li>{{ s.date_formatee }}, salle {{ s.numero }}, {{ s.version }}</li>
+        {% else %}
+        <li>Pas de séances programmées</li>
+        {% endfor %}
+      </ul>
     </div>
   </div>
   <p><a href="{{ url_for('index') }}">Revenir à l'accueil</a></p>

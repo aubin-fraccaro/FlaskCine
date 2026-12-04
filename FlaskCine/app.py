@@ -84,8 +84,15 @@ def film(id_film):
     with connection.cursor() as cursor:
         cursor.execute("SELECT titre, duree, interdit_16, affiche, resume FROM film WHERE id_film = %s", (id_film,))
         film = cursor.fetchone()
+
+        # séances du film (les % de DATE_FORMAT sont doublés à cause du paramètre %s)
+        cursor.execute("SET lc_time_names = 'fr_FR'")
+        cursor.execute("SELECT DATE_FORMAT(horaire, '%%W %%e %%M à %%Hh%%i') AS date_formatee, numero, version "
+                       "FROM seance JOIN salle ON salle.id_salle = seance.salle_id "
+                       "WHERE film_id = %s AND horaire > now() ORDER BY horaire ASC", (id_film,))
+        seances = cursor.fetchall()
     connection.close()
-    return render_template('film.html', film=film)
+    return render_template('film.html', film=film, seances=seances)
 
 
 @app.route('/admin')
