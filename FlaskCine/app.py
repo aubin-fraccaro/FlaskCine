@@ -49,7 +49,7 @@ def add_film():
             or not affiche or langue not in LANGUES
             or not 1 <= duree <= 600):
         return render_template('admin/add_film.html',
-                               message='Le formulaire contient des erreurs, merci de vérifier vos information')
+                               message='Le formulaire contient des erreurs, merci de vérifier vos information'),500
 
     try:
         with get_db_connection() as connection:
@@ -60,13 +60,13 @@ def add_film():
                 ''', (titre, duree, langue, resume, affiche, interdit_16))
             if resultat != 1:
                 return render_template('admin/add_film.html',
-                                       message='il y a eu un pb, merci de réesssayer')
+                                       message='il y a eu un pb, merci de réesssayer'), 500
             connection.commit()
     except pymysql.MySQLError:
         return render_template('admin/add_film.html',
-                               message='il y a eu un pb, merci de réesssayer')
+                               message='il y a eu un pb, merci de réesssayer'), 500
 
-    return render_template('admin/index.html', message=f'le film {titre} a bien été ajouté')
+    return render_template('admin/index.html', message=f'le film {titre} a bien été ajouté'), 200
 
 
 if __name__ == '__main__':
