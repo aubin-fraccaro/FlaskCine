@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 import pymysql
 import pymysql.cursors
 
@@ -73,8 +73,7 @@ def seances():
     return render_template('seances.html', s1=seances_s1, s2=seances_s2, s3=seances_s3)
 
 
-@app.route('/seances/<int:numSalle>')
-def seances_salle(numSalle):
+def get_seances_salle(numSalle):
     connection = get_db_connection()
     with connection.cursor() as cursor:
         # séances du jour pour le numéro de salle (et pas l'id de la salle)
@@ -88,7 +87,19 @@ def seances_salle(numSalle):
         seances = cursor.fetchall()
         print(seances)
     connection.close()
+    return seances
+
+
+@app.route('/seances/<int:numSalle>')
+def seances_salle(numSalle):
+    seances = get_seances_salle(numSalle)
     return render_template('seances_salle.html', numSalle=numSalle, seances=seances)
+
+
+@app.route('/getseances/<int:numSalle>')
+def getseances(numSalle):
+    seances = get_seances_salle(numSalle)
+    return jsonify(seances)
 
 
 @app.route('/film/')
