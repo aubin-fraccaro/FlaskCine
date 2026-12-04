@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 import pymysql
 import pymysql.cursors
 
@@ -71,6 +71,11 @@ def seances():
         seances_s3 = cursor.fetchall()
     connection.close()
     return render_template('seances.html', s1=seances_s1, s2=seances_s2, s3=seances_s3)
+
+
+@app.route('/film/')
+def film_sans_variable():
+    return redirect(url_for('index'))
 
 
 @app.route('/film/<int:id_film>')
