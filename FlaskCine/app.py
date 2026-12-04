@@ -99,6 +99,7 @@ def add_film():
     langue = request.form.get('langue', '').strip()
     duree_texte = request.form.get('duree', '').strip()
     interdit_16 = 1 if request.form.get('interdit_16') else 0
+    print(titre, duree_texte, langue, resume, affiche, interdit_16)
 
     try:
         duree = int(duree_texte)
